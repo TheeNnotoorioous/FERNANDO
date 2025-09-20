@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Personal - Fernando Quintero Sánchez</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      color: #dce3ec;
+      background: #0a0a0a;
+      overflow-x: hidden;
+    }
+
+    /* Fondo tipo Matrix */
+    canvas#matrix {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background: #0a0a0a;
+      opacity: 0.5; /* 🔹 más tenue para no opacar */
+    }
+
+    /* Menú */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      z-index: 1000;
+      border-bottom: 2px solid #1b2735;
+    }
+    nav a {
+      color: #7ec8e3;
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 1.1rem;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 0;
+      background: #3fb950;
+      transition: width 0.3s;
+      margin: auto;
+    }
+    nav a:hover::after { width: 100%; }
+
+    /* Secciones */
+    section {
+      max-width: 900px;
+      margin: 6rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(126,200,227,0.2);
+      animation: fadeIn 0.8s ease;
+      display: none;
+    }
+
+    /* Títulos estilo tecnológico */
+    h1, h2, h3 {
+      font-family: 'Segoe UI', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #7ec8e3;
+    }
+    h1 {
+      font-size: 2.5rem;
+      border-bottom: 2px solid #3fb950;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 1.5rem;
+      border-left: 4px solid #3fb950;
+      padding-left: 0.5rem;
+    }
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1rem;
+      color: #3fb950;
+    }
+
+    /* Encabezado */
+    header {
+      text-align: center;
+      padding-top: 6rem;
+    }
+    header img.logo {
+      width: 140px;
+      display: block;
+      margin: 0 auto 1rem auto;
+      filter: drop-shadow(0 0 5px rgba(126,200,227,0.7));
+    }
+    header img.perfil {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      border: 4px solid #3fb950;
+      position: relative;
+      box-shadow: 0 0 15px rgba(126,200,227,0.4);
+    }
+    header h3 { font-weight: 500; margin: 0.5rem 0; }
+    header p { font-size: 1.05rem; line-height: 1.6; color: #cdd9e5; }
+
+    /* Formulario */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    input {
+      padding: 0.9rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #3fb950;
+      background: rgba(0,0,0,0.6);
+      color: #dce3ec;
+    }
+    input:focus { outline: none; border-color: #7ec8e3; box-shadow: 0 0 8px #7ec8e3; }
+    .form-buttons { display: flex; gap: 1rem; }
+    button {
+      flex: 1;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      font-size: 1rem;
+    }
+    button[type="submit"] { background: #3fb950; color: white; }
+    button[type="reset"] { background: #e63946; color: white; }
+    button:hover { transform: scale(1.05); }
+
+    /* Animaciones */
+    @keyframes fadeIn { from {opacity:0; transform:translateY(15px);} to {opacity:1; transform:translateY(0);} }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #6c757d;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo Matrix -->
+  <canvas id="matrix"></canvas>
+
+  <!-- Menú -->
+  <nav>
+    <a data-section="inicio">Inicio</a>
+    <a data-section="sobre-mi">Sobre mí</a>
+    <a data-section="portafolio">Portafolio</a>
+    <a data-section="contacto">Contacto</a>
+  </nav>
+
+  <!-- Inicio -->
+  <section id="inicio" style="display:block;">
+    <header>
+      <img src="img/istzlogo.png" alt="Logo ITSZ" class="logo">
+      <img src="img/abel.jpg" alt="Foto personal - Fernando" class="perfil">
+      <h1>Fernando Quintero Sánchez</h1>
+      <h3>Estudiante de Ing. en Sistemas Computacionales</h3>
+      <p>
+        Bienvenido a mi espacio digital. Soy una persona que trabaja y estudia, dedicada a adquirir 
+        nuevas experiencias en ámbitos tecnológicos, informáticos y de vida.  
+        Me gusta compartir mis proyectos porque representan lo aprendido día a día en la Ingeniería en Sistemas.
+      </p>
+    </header>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="sobre-mi">
+    <h2>Sobre mí</h2>
+    <h3>¿Cómo me interesé en estudiar Ing. en Sistemas?</h3>
+    <p>Desde joven me llamó la atención cómo la tecnología cambia el mundo. Elegí esta carrera porque me motiva aprender y desarrollar soluciones innovadoras.</p>
+    <h3>Formación y experiencia</h3>
+    <p>Actualmente estudio en el <strong>Instituto Tecnológico Superior de Zongolica (ITSZ)</strong>, cursando 7º semestre de Ing. en Sistemas. En la materia de Sistemas Programables trabajamos con HTML y CSS en Visual Studio Code para crear proyectos creativos.</p>
+    <h3>Intereses y hobbies</h3>
+    <p>Me interesa el desarrollo web, los sistemas digitales y la innovación tecnológica.  
+    Hobbies: nadar, escuchar música, ver películas, plantas, viajar y convivir con mi familia.</p>
+  </section>
+
+  <!-- Portafolio -->
+  <section id="portafolio">
+    <h2>Portafolio / Proyectos</h2>
+    <h3>Proyecto: MOPIZ</h3>
+    <p>
+      MOPIZ es una plataforma web para la pizzería "Cielo de Queso", que digitaliza pedidos, pagos en línea, promociones y facturación.  
+      Desarrollado con <strong>PHP, MySQL, HTML, CSS y JavaScript</strong>, bajo la metodología ágil Scrum.  
+      Permite realizar pedidos desde cualquier dispositivo, generar facturas electrónicas y administrar promociones en tiempo real.
+    </p>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto">
+    <h2>Formulario de Contacto</h2>
+    <form>
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <label for="correo">Correo electrónico:</label>
+      <input type="email" id="correo" name="correo" required>
+
+      <label for="edad">Edad:</label>
+      <input type="number" id="edad" name="edad" min="15" max="99" required>
+
+      <label for="fecha">Fecha de contacto:</label>
+      <input type="date" id="fecha" name="fecha" required>
+
+      <div class="form-buttons">
+        <button type="submit">Enviar</button>
+        <button type="reset">Borrar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Fernando Quintero Sánchez - ITSZ</p>
+  </footer>
+
+  <!-- Script Matrix + navegación -->
+  <script>
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = "01";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+      ctx.fillStyle = "rgba(0,0,0,0.07)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#3fb950";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(draw, 40);
+
+    window.addEventListener("resize", () => {
+      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth;
+    });
+
+    // Navegación dinámica
+    const links = document.querySelectorAll("nav a");
+    const sections = document.querySelectorAll("section");
+
+    links.forEach(link => {
+      link.addEventListener("click", () => {
+        sections.forEach(sec => sec.style.display = "none");
+        document.getElementById(link.dataset.section).style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>
